@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "aos": "^2.3.4",
+    "yet-another-react-lightbox": "^3.32.0"
+  }
+}
