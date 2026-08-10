@@ -2,6 +2,8 @@
 import './App.css'
 import { useEffect } from 'react'
 
+import hero from './assets/hero.png'
+
 import andesitePlain from './assets/andesite-plain.png'
 import andesiteSpeckled from './assets/andesite-speckled.png'
 import limestoneIvory from './assets/limestone-ivory.png'
@@ -51,147 +53,112 @@ export default function App() {
 
       {/* HERO */}
 
-      <section id="home" className="hero">
+<section id="home" className="hero">
 
-        <div className="hero-overlay"></div>
+  <div className="hero-overlay"></div>
 
-        <div className="hero-content hidden">
+  <div className="hero-content hidden">
 
-          <p className="hero-small">
-            PREMIUM NATURAL STONE FROM INDONESIA
-          </p>
-
-          <h1>
-            Nature's Beauty.
-            <br />
-            <span>Crafted to Last.</span>
-          </h1>
-
-          <p className="hero-description">
-            Premium natural stone supplier from Indonesia,
-            delivering timeless materials for residential,
-            hospitality, and architectural projects worldwide.
-          </p>
-
-          <div className="hero-buttons">
-
-            <a href="#products" className="btn">
-              Explore Products
-            </a>
-
-            <a href="#contact" className="btn-outline">
-              Contact Us
-            </a>
-
-          </div>
-
-        </div>
-
-        <div className="scroll-down">
-          ↓
-        </div>
-
-      </section>
-
-
-      {/* ABOUT */}
-
-      <section id="about" className="about">
-
-        <div className="about-container hidden">
-
-          <div className="about-image">
-
-            <img
-              src="https://images.unsplash.com/photo-1523413651479-597eb2da0ad6"
-              alt="Natural stone"
-            />
-
-          </div>
-
-          <div className="about-text">
-
-            <p className="section-label">
-              WHO WE ARE
-            </p>
-
-            <h2>
-              Natural Stone.
-              <br />
-              <span>Natural Elegance.</span>
-            </h2>
-
-            <p>
-              Indonesia Nature Stone is a natural stone supplier
-              dedicated to providing premium materials sourced
-              from Indonesia.
-            </p>
-
-            <p>
-              Our products combine natural beauty, durability,
-              and timeless character — perfect for modern
-              architecture and interior design.
-            </p>
-
-            <a href="#contact" className="text-link">
-              Learn More →
-            </a>
-
-          </div>
-
-        </div>
-
-      </section>
-
-
-      {/* PRODUCTS */}
-
-      ```jsx id="n8q4vb"
-{/* PRODUCTS */}
-
-{/* ANDESITE STONE PLAIN FLAME FINISHED */}
-
-<article className="product-card">
-
-  <img
-    src={andesitePlain}
-    alt="Andesite Stone Plain Flame Finished"
-    className="real-product-image"
-  />
-
-  <div className="product-content">
-
-    <span className="product-number">
-      01 / ANDESITE STONE
-    </span>
-
-    <h3>
-      ANDESITE STONE
-      <br />
-      PLAIN FLAME FINISHED
-    </h3>
-
-    <p>
-      Premium Indonesian andesite stone with
-      a distinctive plain surface and flame
-      finished texture.
+    <p className="hero-label">
+      INDONESIAN NATURAL STONE
     </p>
 
-    <div className="product-footer">
+    <h1>
+      NATURE
+      <br />
+      <span>CRAFTED</span>
+      <br />
+      FOR ARCHITECTURE
+    </h1>
 
-      <span>
-        Natural Stone
+    <p className="hero-description">
+      Premium natural stone from Indonesia,
+      selected for timeless architectural
+      and interior applications.
+    </p>
+
+    <a href="#products" className="hero-button">
+      EXPLORE COLLECTION
+      <span>→</span>
+    </a>
+
+  </div>
+
+</section>
+
+{/* ABOUT */}
+
+<section id="about" className="about">
+
+  <div className="about-container hidden">
+
+    <div className="about-text">
+
+      <p className="section-label">
+        ABOUT INDONESIA NATURE STONE
+      </p>
+
+      <h2>
+        Natural Stone,
+        <br />
+        <span>Timeless Character.</span>
+      </h2>
+
+      <p className="about-description">
+        Indonesia Nature Stone is a natural stone supplier
+        from Indonesia, providing carefully selected stone
+        for architectural, interior, and landscape projects.
+      </p>
+
+      <p className="about-description">
+        From the unique character of Indonesian stone to
+        carefully prepared finishes, we focus on quality,
+        consistency, and reliable service for every project.
+      </p>
+
+      <div className="about-stats">
+
+        <div>
+          <strong>01</strong>
+          <span>Indonesian Origin</span>
+        </div>
+
+        <div>
+          <strong>05+</strong>
+          <span>Natural Stone Products</span>
+        </div>
+
+        <div>
+          <strong>100%</strong>
+          <span>Natural Character</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div className="about-image">
+
+      <div className="about-image-frame">
+
+        <img
+          src={hero}
+          alt="Indonesia Natural Stone"
+        />
+
+      </div>
+
+      <span className="about-image-label">
+        INDONESIA / NATURAL STONE
       </span>
-
-      <a href="#contact">
-        REQUEST QUOTATION →
-      </a>
 
     </div>
 
   </div>
 
-</article>
+</section>
+
+{/* PRODUCTS */}
 
 <section id="products" className="products">
 
@@ -216,80 +183,38 @@ export default function App() {
   <div className="product-grid hidden">
 
 
-  {/* GREEN STONE */}
-
-<article className="product-card">
-
-  <img
-    src={andesitePlain}
-    alt="Andesite Stone Plain"
-    className="real-product-image"
-  />
-
-  <div className="product-content">
-
-    <span className="product-number">
-      01 / NATURAL STONE
-    </span>
-
-    <h3>
-      Andesite Stone
-    </h3>
-
-    <p>
-      Plain surface with flame finished texture,
-      suitable for architectural applications.
-    </p>
-
-    <div className="product-footer">
-
-      <span>
-        Architecture
-      </span>
-
-      <a href="#contact">
-        REQUEST QUOTATION →
-      </a>
-
-    </div>
-
-  </div>
-
-</article>
-
-
-    {/* WHITE MARBLE */}
+    {/* 01 — ANDESITE PLAIN */}
 
     <article className="product-card">
 
-      <div className="product-image white-marble">
-
-        <span className="product-tag">
-          ELEGANT
-        </span>
-
-      </div>
+      <img
+        src={andesitePlain}
+        alt="Andesite Stone Plain Flame Finished"
+        className="real-product-image"
+      />
 
       <div className="product-content">
 
         <span className="product-number">
-          02 / MARBLE
+          01 / ANDESITE STONE
         </span>
 
         <h3>
-          White Marble
+          ANDESITE STONE
+          <br />
+          PLAIN FLAME FINISHED
         </h3>
 
         <p>
-          Elegant natural marble with refined
-          tones and timeless character for
-          sophisticated spaces.
+          Premium Indonesian andesite stone
+          featuring a clean plain surface with
+          a distinctive flame finished texture.
         </p>
 
         <div className="product-footer">
 
           <span>
-            Interior
+            Natural Stone
           </span>
 
           <a href="#contact">
@@ -303,38 +228,38 @@ export default function App() {
     </article>
 
 
-    {/* BLACK LAVA */}
+    {/* 02 — ANDESITE SPECKLED */}
 
     <article className="product-card">
 
-      <div className="product-image black-lava">
-
-        <span className="product-tag">
-          DURABLE
-        </span>
-
-      </div>
+      <img
+        src={andesiteSpeckled}
+        alt="Andesite Stone Speckled Flame Finished"
+        className="real-product-image"
+      />
 
       <div className="product-content">
 
         <span className="product-number">
-          03 / VOLCANIC
+          02 / ANDESITE STONE
         </span>
 
         <h3>
-          Black Lava Stone
+          ANDESITE STONE
+          <br />
+          SPECKLED FLAME FINISHED
         </h3>
 
         <p>
-          Strong volcanic stone with a bold
-          natural texture suitable for outdoor
-          and architectural applications.
+          Natural Indonesian andesite stone
+          with distinctive speckled patterns
+          and a flame finished surface.
         </p>
 
         <div className="product-footer">
 
           <span>
-            Outdoor
+            Natural Stone
           </span>
 
           <a href="#contact">
@@ -346,10 +271,147 @@ export default function App() {
       </div>
 
     </article>
+
+
+    {/* 03 — LIMESTONE IVORY WHITE */}
+
+    <article className="product-card">
+
+      <img
+        src={limestoneIvory}
+        alt="Limestone Ivory White"
+        className="real-product-image"
+      />
+
+      <div className="product-content">
+
+        <span className="product-number">
+          03 / LIMESTONE
+        </span>
+
+        <h3>
+          LIMESTONE
+          <br />
+          IVORY WHITE
+        </h3>
+
+        <p>
+          Elegant ivory white limestone with
+          a soft natural appearance, ideal for
+          modern architectural applications.
+        </p>
+
+        <div className="product-footer">
+
+          <span>
+            Limestone
+          </span>
+
+          <a href="#contact">
+            REQUEST QUOTATION →
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    {/* 04 — LIMESTONE GOLDEN */}
+
+    <article className="product-card">
+
+      <img
+        src={limestoneGolden}
+        alt="Limestone Golden"
+        className="real-product-image"
+      />
+
+      <div className="product-content">
+
+        <span className="product-number">
+          04 / LIMESTONE
+        </span>
+
+        <h3>
+          LIMESTONE
+          <br />
+          GOLDEN
+        </h3>
+
+        <p>
+          Warm golden limestone with natural
+          character, suitable for elegant
+          interior and exterior applications.
+        </p>
+
+        <div className="product-footer">
+
+          <span>
+            Limestone
+          </span>
+
+          <a href="#contact">
+            REQUEST QUOTATION →
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
+
+    {/* 05 — SUKABUMI GREEN */}
+
+    <article className="product-card">
+
+      <img
+        src={sukabumiGreen}
+        alt="Sukabumi Green Stone"
+        className="real-product-image"
+      />
+
+      <div className="product-content">
+
+        <span className="product-number">
+          05 / NATURAL STONE
+        </span>
+
+        <h3>
+          SUKABUMI
+          <br />
+          GREEN STONE
+        </h3>
+
+        <p>
+          Distinctive natural green stone from
+          Sukabumi, Indonesia, known for its
+          unique color and natural character.
+        </p>
+
+        <div className="product-footer">
+
+          <span>
+            Green Stone
+          </span>
+
+          <a href="#contact">
+            REQUEST QUOTATION →
+          </a>
+
+        </div>
+
+      </div>
+
+    </article>
+
 
   </div>
 
 </section>
+
 
 
       {/* GALLERY */}
