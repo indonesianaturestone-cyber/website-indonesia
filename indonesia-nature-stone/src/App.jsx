@@ -1,6 +1,9 @@
 
 import './App.css'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import Lightbox from 'yet-another-react-lightbox'
+import 'yet-another-react-lightbox/styles.css'
+
 
 import hero from './assets/hero.png'
 
@@ -9,8 +12,249 @@ import andesiteSpeckled from './assets/andesite-speckled.png'
 import limestoneIvory from './assets/limestone-ivory.png'
 import limestoneGolden from './assets/limestone-golden.png'
 import sukabumiGreen from './assets/sukabumi-green.png'
-export default function App() {
+import andesitePlainFacade from './assets/inspirations-web/andesite-plain-facade-01.jpg'
+import andesitePlainGarden1 from './assets/inspirations-web/andesite-plain-garden-paving-01.jpg'
+import andesitePlainGarden2 from './assets/inspirations-web/andesite-plain-garden-paving-02.jpg'
+import andesitePlainWall1 from './assets/inspirations-web/andesite-plain-wall-cladding-01.jpg'
+import andesitePlainWall2 from './assets/inspirations-web/andesite-plain-wall-cladding-02.jpg'
+import andesiteSpeckledFacade from './assets/inspirations-web/andesite-speckled-facade-01.jpg'
+import andesiteSpeckledGarden1 from './assets/inspirations-web/andesite-speckled-garden-paving-01.jpg'
+import andesiteSpeckledGarden2 from './assets/inspirations-web/andesite-speckled-garden-paving-02.jpg'
+import andesiteSpeckledWall1 from './assets/inspirations-web/andesite-speckled-wall-cladding-01.jpg'
+import andesiteSpeckledWall2 from './assets/inspirations-web/andesite-speckled-wall-cladding-02.jpg'
+import limestoneGoldenFacade1 from './assets/inspirations-web/limestone-golden-facade-01.jpg'
+import limestoneGoldenFacade2 from './assets/inspirations-web/limestone-golden-facade-02.jpg'
+import limestoneGoldenWall1 from './assets/inspirations-web/limestone-golden-wall-cladding-01.jpg'
+import limestoneGoldenWall2 from './assets/inspirations-web/limestone-golden-wall-cladding-02.jpg'
+import limestoneGoldenWall3 from './assets/inspirations-web/limestone-golden-wall-cladding-03.jpg'
+import limestoneGoldenWall4 from './assets/inspirations-web/limestone-golden-wall-cladding-04.jpg'
+import limestoneGoldenWall5 from './assets/inspirations-web/limestone-golden-wall-cladding-05.jpg'
+import limestoneGoldenWall6 from './assets/inspirations-web/limestone-golden-wall-cladding-06.jpg'
+import limestoneIvoryFacade1 from './assets/inspirations-web/limestone-ivory-facade-01.jpg'
+import limestoneIvoryFacade2 from './assets/inspirations-web/limestone-ivory-facade-02.jpg'
+import limestoneIvoryWall1 from './assets/inspirations-web/limestone-ivory-wall-cladding-01.jpg'
+import limestoneIvoryWall2 from './assets/inspirations-web/limestone-ivory-wall-cladding-02.jpg'
+import limestoneIvoryWall3 from './assets/inspirations-web/limestone-ivory-wall-cladding-03.jpg'
+import limestoneIvoryWall4 from './assets/inspirations-web/limestone-ivory-wall-cladding-04.jpg'
+import limestoneIvoryWall5 from './assets/inspirations-web/limestone-ivory-wall-cladding-05.jpg'
+import sukabumiGreenPool1 from './assets/inspirations-web/sukabumi-green-pool-interior-01.jpg'
+import sukabumiGreenPool2 from './assets/inspirations-web/sukabumi-green-pool-interior-02.jpg'
+import sukabumiGreenPool3 from './assets/inspirations-web/sukabumi-green-pool-interior-03.jpg'
+import sukabumiGreenPool4 from './assets/inspirations-web/sukabumi-green-pool-interior-04.jpg'
+import sukabumiGreenWall1 from './assets/inspirations-web/sukabumi-green-wall-cladding-01.jpg'
+import insLogo from "./assets/ins-logo.jpeg";
+const inspirations = [
+  {
+    image: andesitePlainFacade,
+    stone: 'Andesite Plain',
+    application: 'Facade',
+    category: 'andesite-plain'
+  },
 
+  {
+    image: andesitePlainGarden1,
+    stone: 'Andesite Plain',
+    application: 'Garden Paving',
+    category: 'andesite-plain'
+  },
+
+  {
+    image: andesitePlainGarden2,
+    stone: 'Andesite Plain',
+    application: 'Garden Paving',
+    category: 'andesite-plain'
+  },
+
+  {
+    image: andesitePlainWall1,
+    stone: 'Andesite Plain',
+    application: 'Wall Cladding',
+    category: 'andesite-plain'
+  },
+
+  {
+    image: andesitePlainWall2,
+    stone: 'Andesite Plain',
+    application: 'Wall Cladding',
+    category: 'andesite-plain'
+  },
+  {
+  image: andesiteSpeckledFacade,
+  stone: 'Andesite Speckled',
+  application: 'Facade',
+  category: 'andesite-speckled'
+},
+
+{
+  image: andesiteSpeckledGarden1,
+  stone: 'Andesite Speckled',
+  application: 'Garden Paving',
+  category: 'andesite-speckled'
+},
+
+{
+  image: andesiteSpeckledGarden2,
+  stone: 'Andesite Speckled',
+  application: 'Garden Paving',
+  category: 'andesite-speckled'
+},
+
+{
+  image: andesiteSpeckledWall1,
+  stone: 'Andesite Speckled',
+  application: 'Wall Cladding',
+  category: 'andesite-speckled'
+},
+
+{
+  image: andesiteSpeckledWall2,
+  stone: 'Andesite Speckled',
+  application: 'Wall Cladding',
+  category: 'andesite-speckled'
+},
+{
+  image: limestoneGoldenFacade1,
+  stone: 'Limestone Golden',
+  application: 'Facade',
+  category: 'limestone-golden'
+},
+
+{
+  image: limestoneGoldenFacade2,
+  stone: 'Limestone Golden',
+  application: 'Facade',
+  category: 'limestone-golden'
+},
+
+{
+  image: limestoneGoldenWall1,
+  stone: 'Limestone Golden',
+  application: 'Wall Cladding',
+  category: 'limestone-golden'
+},
+
+{
+  image: limestoneGoldenWall2,
+  stone: 'Limestone Golden',
+  application: 'Wall Cladding',
+  category: 'limestone-golden'
+},
+
+{
+  image: limestoneGoldenWall3,
+  stone: 'Limestone Golden',
+  application: 'Wall Cladding',
+  category: 'limestone-golden'
+},
+
+{
+  image: limestoneGoldenWall4,
+  stone: 'Limestone Golden',
+  application: 'Wall Cladding',
+  category: 'limestone-golden'
+},
+
+{
+  image: limestoneGoldenWall5,
+  stone: 'Limestone Golden',
+  application: 'Wall Cladding',
+  category: 'limestone-golden'
+},
+
+{
+  image: limestoneGoldenWall6,
+  stone: 'Limestone Golden',
+  application: 'Wall Cladding',
+  category: 'limestone-golden'
+},
+{
+  image: limestoneIvoryFacade1,
+  stone: 'Limestone Ivory',
+  application: 'Facade',
+  category: 'limestone-ivory'
+},
+
+{
+  image: limestoneIvoryFacade2,
+  stone: 'Limestone Ivory',
+  application: 'Facade',
+  category: 'limestone-ivory'
+},
+
+{
+  image: limestoneIvoryWall1,
+  stone: 'Limestone Ivory',
+  application: 'Wall Cladding',
+  category: 'limestone-ivory'
+},
+
+{
+  image: limestoneIvoryWall2,
+  stone: 'Limestone Ivory',
+  application: 'Wall Cladding',
+  category: 'limestone-ivory'
+},
+
+{
+  image: limestoneIvoryWall3,
+  stone: 'Limestone Ivory',
+  application: 'Wall Cladding',
+  category: 'limestone-ivory'
+},
+
+{
+  image: limestoneIvoryWall4,
+  stone: 'Limestone Ivory',
+  application: 'Wall Cladding',
+  category: 'limestone-ivory'
+},
+
+{
+  image: limestoneIvoryWall5,
+  stone: 'Limestone Ivory',
+  application: 'Wall Cladding',
+  category: 'limestone-ivory'
+},
+{
+  image: sukabumiGreenPool1,
+  stone: 'Sukabumi Green',
+  application: 'Pool Interior',
+  category: 'sukabumi-green'
+},
+
+{
+  image: sukabumiGreenPool2,
+  stone: 'Sukabumi Green',
+  application: 'Pool Interior',
+  category: 'sukabumi-green'
+},
+
+{
+  image: sukabumiGreenPool3,
+  stone: 'Sukabumi Green',
+  application: 'Pool Interior',
+  category: 'sukabumi-green'
+},
+
+{
+  image: sukabumiGreenPool4,
+  stone: 'Sukabumi Green',
+  application: 'Pool Interior',
+  category: 'sukabumi-green'
+},
+
+{
+  image: sukabumiGreenWall1,
+  stone: 'Sukabumi Green',
+  application: 'Wall Cladding',
+  category: 'sukabumi-green'
+}
+
+]
+export default function App() {
+  const [activeFilter, setActiveFilter] = useState('sukabumi-green')
+const [lightboxIndex, setLightboxIndex] = useState(-1)
+const [productLightboxIndex, setProductLightboxIndex] = useState(-1)
   useEffect(() => {
     const elements = document.querySelectorAll('.hidden')
 
@@ -25,67 +269,75 @@ export default function App() {
     })
 
     elements.forEach((el) => observer.observe(el))
-
+const filteredInspirations =
+  activeFilter === 'all'
+    ? inspirations
+    : inspirations.filter(
+        (item) => item.category === activeFilter
+      )
     return () => observer.disconnect()
   }, [])
-
+  const filteredInspirations =
+    activeFilter === 'all'
+      ? inspirations
+      : inspirations.filter(
+          (item) => item.category === activeFilter
+        )
   return (
     <>
       {/* NAVBAR */}
 
-      <nav className="navbar">
+<nav className="navbar">
 
-        <div className="logo">
-          <span>INDONESIA</span>
-          <small>NATURE STONE</small>
-        </div>
+  <div className="logo">
 
-        <div className="nav-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#products">Products</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#contact">Contact</a>
-        </div>
+  <img
+    src={insLogo}
+    alt="Indonesia Nature Stone"
+    className="logo-image"
+  />
 
-      </nav>
+  <div className="logo-name">
+    INDONESIA NATURE STONE
+  </div>
 
+</div>
 
-      {/* HERO */}
+  <div className="nav-links">
 
-<section id="home" className="hero">
+    <a href="#home">
+      Home
+    </a>
 
-  <div className="hero-overlay"></div>
+    <a href="#products">
+      Products
+    </a>
 
-  <div className="hero-content hidden">
+    <a href="#inspiration">
+      Stone Inspirations
+    </a>
 
-    <p className="hero-label">
-      INDONESIAN NATURAL STONE
-    </p>
+    <a href="#about">
+      About Us
+    </a>
 
-    <h1>
-      NATURE
-      <br />
-      <span>CRAFTED</span>
-      <br />
-      FOR ARCHITECTURE
-    </h1>
-
-    <p className="hero-description">
-      Premium natural stone from Indonesia,
-      selected for timeless architectural
-      and interior applications.
-    </p>
-
-    <a href="#products" className="hero-button">
-      EXPLORE COLLECTION
-      <span>→</span>
+    <a href="#contact">
+      Contact
     </a>
 
   </div>
 
-</section>
+</nav>
+      {/* HERO */}
 
+<section id="home" className="hero">
+
+  <a href="#products" className="hero-button">
+    EXPLORE COLLECTION
+    <span>→</span>
+  </a>
+
+</section>
 {/* ABOUT */}
 
 <section id="about" className="about">
@@ -185,13 +437,20 @@ export default function App() {
 
     {/* 01 — ANDESITE PLAIN */}
 
-    <article className="product-card">
+    <article
+  className="product-card"
+  onClick={() => setProductLightboxIndex(0)}
+>
 
-      <img
-        src={andesitePlain}
-        alt="Andesite Stone Plain Flame Finished"
-        className="real-product-image"
-      />
+  <img
+  src={andesitePlain}
+  alt="Andesite Stone Plain Flame Finished"
+  className="real-product-image"
+  width="3375"
+  height="3375"
+  loading="eager"
+  decoding="async"
+/>
 
       <div className="product-content">
 
@@ -411,120 +670,191 @@ export default function App() {
   </div>
 
 </section>
+{/* INSPIRATION STONE */}
 
+<section className="inspiration-section" id="inspiration">
 
+  <div className="section-title">
+    <span>INSPIRATION</span>
+    <h2>STONE INSPIRATION</h2>
+    <p>
+      Explore how our natural stones bring character,
+      texture and timeless beauty to different spaces.
+    </p>
+  </div>
+<div className="inspiration-filters">
 
-      {/* GALLERY */}
+  <button
+    className={activeFilter === 'andesite-plain' ? 'active' : ''}
+    onClick={() => setActiveFilter('andesite-plain')}
+  >
+    ANDESITE PLAIN
+  </button>
 
-      <section id="gallery" className="gallery">
+  <button
+    className={activeFilter === 'andesite-speckled' ? 'active' : ''}
+    onClick={() => setActiveFilter('andesite-speckled')}
+  >
+    ANDESITE SPECKLED
+  </button>
 
-        <div className="section-heading hidden">
+  <button
+    className={activeFilter === 'limestone-golden' ? 'active' : ''}
+    onClick={() => setActiveFilter('limestone-golden')}
+  >
+    LIMESTONE GOLDEN
+  </button>
 
-          <p className="section-label">
-            OUR WORK
-          </p>
+  <button
+    className={activeFilter === 'limestone-ivory' ? 'active' : ''}
+    onClick={() => setActiveFilter('limestone-ivory')}
+  >
+    LIMESTONE IVORY
+  </button>
 
-          <h2>
-            Inspired by Nature
-          </h2>
+  <button
+    className={activeFilter === 'sukabumi-green' ? 'active' : ''}
+    onClick={() => setActiveFilter('sukabumi-green')}
+  >
+    SUKABUMI GREEN
+  </button>
 
-        </div>
+</div>
+  <div className="inspiration-grid">
 
+    {filteredInspirations.map((item, index) => (
 
-        <div className="gallery-grid hidden">
+      <div
+  className="inspiration-card hidden"
+  key={index}
+  onClick={() => setLightboxIndex(index)}
+>
 
-          <div className="gallery-item gallery-one">
-            <span>Natural Stone</span>
-          </div>
+  <img
+    src={item.image}
+    alt={`${item.stone} - ${item.application}`}
+  />
 
-          <div className="gallery-item gallery-two">
-            <span>Architecture</span>
-          </div>
+  <div className="inspiration-zoom">
+    <span>+</span>
+  </div>
 
-          <div className="gallery-item gallery-three">
-            <span>Interior</span>
-          </div>
+  <div className="inspiration-info">
+    <h3>{item.stone}</h3>
+    <span>{item.application}</span>
+  </div>
 
-          <div className="gallery-item gallery-four">
-            <span>Landscape</span>
-          </div>
+</div>
 
-        </div>
+    ))}
 
-      </section>
+  </div>
 
+</section>
 
       {/* CONTACT */}
 
-      <section id="contact" className="contact">
+<section id="contact" className="contact">
 
-        <div className="contact-container hidden">
+  <div className="contact-container hidden">
 
-          <div className="contact-info">
+    {/* LEFT SIDE */}
+    <div className="contact-info">
 
-            <p className="section-label">
-              GET IN TOUCH
-            </p>
+      <p className="section-label">
+        LET'S CONNECT WITH US
+      </p>
 
-            <h2>
-              Let's Create
-              <br />
-              <span>Something Timeless.</span>
-            </h2>
+      <h2>
+        GET IN TOUCH
+      </h2>
 
-            <p>
-              Looking for premium natural stone
-              for your next project?
-              Let's talk.
-            </p>
+      <p className="contact-description">
+        Our dedicated team is always ready to provide personalized assistance.
+      </p>
 
-            <div className="contact-details">
+      <p className="contact-description">
+        With a dedication to the highest quality, we deliver exceptional
+        products to elevate the value and prestige of luxury projects.
+      </p>
 
-              <p>📍 Indonesia</p>
+      {/* SOCIAL MEDIA */}
+      <div className="social-links">
 
-              <p>
-                ✉ info@indonesianaturestone.com
-              </p>
+        <a
+          href="#"
+          className="social-box"
+          aria-label="Instagram"
+        >
+          ◎
+        </a>
 
-              <p>
-                ☎ +62 812 3456 7890
-              </p>
+        <a
+          href="#"
+          className="social-box"
+          aria-label="Facebook"
+        >
+          f
+        </a>
 
-            </div>
+        <a
+          href="#"
+          className="social-box"
+          aria-label="WhatsApp"
+        >
+          ☎
+        </a>
 
-          </div>
+        <a
+          href="mailto:info@indonesianaturestone.com"
+          className="social-box"
+          aria-label="Email"
+        >
+          ✉
+        </a>
 
+        <a
+          href="#"
+          className="social-box"
+          aria-label="YouTube"
+        >
+          ▶
+        </a>
 
-          <form
-            className="contact-form"
-            onSubmit={(e) => e.preventDefault()}
-          >
+      </div>
 
-            <input
-              type="text"
-              placeholder="Your Name"
-            />
-
-            <input
-              type="email"
-              placeholder="Your Email"
-            />
-
-            <textarea
-              placeholder="Tell us about your project..."
-            ></textarea>
-
-            <button type="submit">
-              SEND MESSAGE →
-            </button>
-
-          </form>
-
-        </div>
-
-      </section>
+    </div>
 
 
+    {/* RIGHT SIDE */}
+    <form
+      className="contact-form"
+      onSubmit={(e) => e.preventDefault()}
+    >
+
+      <input
+        type="text"
+        placeholder="Your Name"
+      />
+
+      <input
+        type="email"
+        placeholder="Your Email"
+      />
+
+      <textarea
+        placeholder="Tell us about your project..."
+      ></textarea>
+
+      <button type="submit">
+        SEND MESSAGE →
+      </button>
+
+    </form>
+
+  </div>
+
+</section>
       {/* FOOTER */}
 
       <footer>
@@ -546,17 +876,61 @@ export default function App() {
       </footer>
 
 
-      {/* WHATSAPP */}
+     {/* WHATSAPP */}
 
-      <a
-        href="https://wa.me/6281234567890"
-        className="whatsapp-float"
-        target="_blank"
-        rel="noreferrer"
-      >
-        💬
-      </a>
+<a
+  href="https://wa.me/6281234567890"
+  className="whatsapp-float"
+  target="_blank"
+  rel="noreferrer"
+>
+  💬
+</a>
 
-    </>
-  )
+{/* INSPIRATION LIGHTBOX */}
+
+<Lightbox
+  open={lightboxIndex >= 0}
+  close={() => setLightboxIndex(-1)}
+  index={lightboxIndex}
+  slides={filteredInspirations.map((item) => ({
+    src: item.image,
+    title: item.stone,
+    description: item.application
+  }))}
+/>
+<Lightbox
+  open={productLightboxIndex >= 0}
+  close={() => setProductLightboxIndex(-1)}
+  index={productLightboxIndex}
+  slides={[
+    {
+      src: andesitePlain,
+      title: 'Andesite Stone',
+      description: 'Plain Flame Finished'
+    },
+    {
+      src: andesiteSpeckled,
+      title: 'Andesite Stone',
+      description: 'Speckled Flame Finished'
+    },
+    {
+      src: limestoneIvory,
+      title: 'Limestone',
+      description: 'Ivory White'
+    },
+    {
+      src: limestoneGolden,
+      title: 'Limestone',
+      description: 'Golden'
+    },
+    {
+      src: sukabumiGreen,
+      title: 'Sukabumi Green',
+      description: 'Natural Stone'
+    }
+  ]}
+/>
+</>
+)
 }
