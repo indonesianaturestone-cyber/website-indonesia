@@ -87,7 +87,232 @@
 .text-link:hover {
   color: white;
 }
+//* =========================================
+   OUR ADVANTAGES
+========================================= */
 
+.about {
+  width: 100%;
+  padding: 60px 7%;
+  background: #ffffff;
+}
+
+
+/* HEADING */
+
+.advantages-heading {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.advantages-heading h2 {
+  margin: 0 0 12px;
+  color: #111111;
+  font-size: 44px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.advantages-heading p {
+  margin: 0 auto;
+  max-width: 480px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #777777;
+}
+
+
+/* GRID */
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  width: 75%;
+  margin: 0 auto;
+}
+
+/* CARD */
+
+.advantage-card {
+  min-height: 120px;
+  padding: 18px 16px;
+
+  background: #f1f1f1;
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+
+/* ICON */
+
+.advantage-icon {
+  height: 32px;
+  margin-bottom: 8px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #3d3d3d;
+
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+
+/* TITLE */
+
+.advantage-card h3 {
+  margin: 0 0 6px;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.25;
+
+  color: #202020;
+
+  transition: color 0.3s ease;
+}
+
+
+/* DESCRIPTION */
+
+.advantage-card p {
+  margin: 0;
+  max-width: 190px;
+
+  font-size: 8px;
+  line-height: 1.45;
+
+  color: #777777;
+}
+
+
+/* HOVER */
+
+.advantage-card:hover {
+  transform: translateY(-3px);
+  background: #eeeeee;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.07);
+}
+
+.advantage-card:hover .advantage-icon {
+  color: #b08d57;
+  transform: translateY(-1px);
+}
+
+.advantage-card:hover h3 {
+  color: #b08d57;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+  .advantages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .about {
+    padding: 50px 6%;
+  }
+
+  .advantages-heading h2 {
+    font-size: 36px;
+  }
+
+  .advantages-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+/* HOVER */
+
+.advantage-card:hover {
+  transform: translateY(-6px);
+
+  background: #eeeeee;
+
+  box-shadow:
+    0 14px 35px rgba(0, 0, 0, 0.08);
+}
+
+.advantage-card:hover .advantage-icon {
+  color: #b08d57;
+  transform: translateY(-2px);
+}
+
+.advantage-card:hover h3 {
+  color: #b08d57;
+}
+
+/* ABOUT SCROLL POSITION */
+
+#about {
+  scroll-margin-top: 100px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+
+  .advantages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .about {
+    padding: 75px 6%;
+  }
+
+  .advantages-heading {
+    margin-bottom: 45px;
+  }
+
+  .advantages-heading h2 {
+    font-size: 36px;
+  }
+
+  .advantages-heading p {
+    font-size: 12px;
+  }
+
+  .advantages-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .advantage-card {
+    min-height: 220px;
+    padding: 32px 25px;
+  }
+
+}
 
 /* =========================
    PRODUCTS
@@ -337,6 +562,9 @@
   gap: 12px;
   margin-top: 45px;
 }
+/* =========================
+   LUXURY SOCIAL MEDIA
+========================= */
 
 .social-box {
   width: 52px;
@@ -347,27 +575,47 @@
   justify-content: center;
 
   border: 1px solid #d6d6d6;
-  background: #ffffff;
+  border-radius: 50%;
 
+  background: #ffffff;
   color: #111111;
+
   text-decoration: none;
 
-  font-size: 18px;
+  transition: all 0.35s ease;
+}
 
-  transition:
-    background 0.3s ease,
-    color 0.3s ease,
-    border-color 0.3s ease,
-    transform 0.3s ease;
+.social-box svg {
+  width: 19px;
+  height: 19px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+
+  transition: all 0.35s ease;
+}
+
+/* YOUTUBE PLAY ICON */
+.social-box:last-child svg path:last-child {
+  fill: currentColor;
+  stroke: none;
 }
 
 .social-box:hover {
-  background: #111111;
-  border-color: #111111;
-  color: #ffffff;
+  background: #ffffff;
+
+  border-color: #b89b5e;
+  color: #b89b5e;
+
   transform: translateY(-4px);
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
 }
 
+.social-box:hover svg {
+  transform: scale(1.08);
+}
 
 /* =========================
    CONTACT FORM
@@ -808,27 +1056,84 @@ footer small {
   }
 }
 /* HERO */
-
-.hero::after {
-  content: "";
-
-  position: absolute;
-
-  left: 0;
-  right: 0;
-  bottom: 0;
-
-  height: 180px;
-
-  background:
-    linear-gradient(
-      transparent,
-      #111
-    );
-
-  pointer-events: none;
+.hero {
+  position: relative;
 }
 
+.hero-content {
+  position: absolute;
+
+  top: 78%;
+  left: 93%;
+
+  transform: translate(-50%, -50%);
+
+  width: 90%;
+  max-width: 900px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  text-align: center;
+}
+.hero-description {
+  margin: 0 0 28px;
+
+  max-width: 850px;
+
+  color: #3f3f3f;
+
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+
+  text-align: center;
+
+  text-shadow:
+    0 1px 4px rgba(153, 151, 151, 0.8),
+    0 2px 8px rgba(150, 148, 148, 0.12);
+}
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 13px 26px;
+
+  color: #ffffff;
+  border: 1px solid #ffffff;
+
+  text-decoration: none;
+
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.hero-button span {
+  font-size: 16px;
+  line-height: 1;
+
+  transition: transform 0.3s ease;
+}
+
+.hero-button:hover {
+  background: #b08d57;
+  border-color: #b08d57;
+  color: #ffffff;
+}
+
+.hero-button:hover span {
+  transform: translateX(4px);
+}
 .hero-small {
   animation: fadeUp 1s ease both;
 }
@@ -847,8 +1152,6 @@ footer small {
   animation:
     fadeUp 1s ease 0.45s both;
 }
-
-
 /* ABOUT */
 
 .about {
@@ -856,14 +1159,13 @@ footer small {
 }
 
 .about::before {
-  content: "01";
 
   position: absolute;
 
   top: 70px;
   right: 8%;
 
-  color: rgba(201, 169, 110, 0.08);
+  color: rgba(138, 137, 137, 0.08);
 
   font-size: 150px;
 
@@ -1128,7 +1430,7 @@ footer small {
 
   color: #b08d57;
 
-  font-size: 10px;
+  font-size: 20px;
 
   font-weight: 600;
 
@@ -1163,43 +1465,22 @@ footer small {
 
 
 /* PRODUCT FOOTER */
-
 .product-footer {
   display: flex;
-
   align-items: center;
-
-  justify-content: space-between;
-
-  gap: 15px;
-
-  margin-top: 25px;
-
-  padding-top: 20px;
-
-  border-top: 1px solid #eeeeee;
-}
-
-.product-footer span {
-  color: #999999;
-
-  font-size: 10px;
-
-  letter-spacing: 1px;
+  justify-content: flex-start;
+  width: 100%;
+  margin-top: 20px;
 }
 
 .product-footer a {
   color: #111111;
-
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
   text-decoration: none;
 
-  font-size: 10px;
-
-  font-weight: 600;
-
-  letter-spacing: 1px;
-
-  transition: 0.3s;
+  transition: color 0.3s ease;
 }
 
 .product-footer a:hover {
@@ -1292,27 +1573,29 @@ footer small {
 
   transition: all 0.3s ease;
 }
-
 .hero-button span {
   font-size: 17px;
   line-height: 0;
-
   transition: transform 0.3s ease;
 }
 
-.hero-button:hover {
-  background: #111111;
-  color: #ffffff;
+.hero-button {
+  transition: all 0.35s ease;
+}
 
-  border-color: #111111;
+.hero-button:hover {
+  background: #ffffff;
+  color: #b89b5e;
+  border-color: #b89b5e;
 
   transform: translateY(-3px);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
 }
 
 .hero-button:hover span {
   transform: translateX(5px);
 }
-
 
 /* =========================
    HERO MOBILE
@@ -1532,4 +1815,60 @@ footer small {
 .yarl__slide_title,
 .yarl__slide_description {
   color: #1a1a1a;
+}
+/* PHILOSOPHY LABEL */
+
+.advantages-heading .section-label {
+  color: #b08d57;
+}
+/* =========================
+   LUXURY FLOATING CONTACT US
+========================= */
+
+.contact-us-float {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 13px 19px;
+
+  background: rgba(255, 255, 255, 0.96);
+  color: #111;
+
+  border: 1px solid rgba(184, 155, 94, 0.45);
+  border-radius: 50px;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.1px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+  z-index: 9999;
+
+  transition: all 0.35s ease;
+}
+
+.contact-us-float svg {
+  transition: all 0.35s ease;
+}
+
+.contact-us-float:hover {
+  color: #b89b5e;
+  border-color: #b89b5e;
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+}
+
+.contact-us-float:hover svg {
+  color: #b89b5e;
+  transform: scale(1.08);
 }

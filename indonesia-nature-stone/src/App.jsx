@@ -3,7 +3,15 @@ import './App.css'
 import { useEffect, useState } from 'react'
 import Lightbox from 'yet-another-react-lightbox'
 import 'yet-another-react-lightbox/styles.css'
-
+import {
+  Gem,
+  Globe2,
+  Zap,
+  Boxes,
+  Heart,
+  UsersRound,
+  PhoneCall,
+} from "lucide-react";
 
 import hero from './assets/hero.png'
 
@@ -285,23 +293,24 @@ const filteredInspirations =
         )
   return (
     <>
-      {/* NAVBAR */}
+     ```jsx
+{/* NAVBAR */}
 
 <nav className="navbar">
 
   <div className="logo">
 
-  <img
-    src={insLogo}
-    alt="Indonesia Nature Stone"
-    className="logo-image"
-  />
+    <img
+      src={insLogo}
+      alt="Indonesia Nature Stone"
+      className="logo-image"
+    />
 
-  <div className="logo-name">
-    INDONESIA NATURE STONE
+    <div className="logo-name">
+      INDONESIA NATURE STONE
+    </div>
+
   </div>
-
-</div>
 
   <div className="nav-links">
 
@@ -321,95 +330,167 @@ const filteredInspirations =
       About Us
     </a>
 
-    <a href="#contact">
-      Contact
+    <a
+      href="https://wa.me/6281944888802"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="contact-whatsapp"
+    >
+      <span className="phone-icon"></span>
+      Contact Us
     </a>
 
   </div>
 
 </nav>
-      {/* HERO */}
+```
+
+     {/* HERO */}
 
 <section id="home" className="hero">
 
-  <a href="#products" className="hero-button">
-    EXPLORE COLLECTION
-    <span>→</span>
-  </a>
+  <div className="hero-content">
+
+    <a href="#products" className="hero-button">
+      EXPLORE COLLECTION
+      <span>→</span>
+    </a>
+
+  </div>
 
 </section>
-{/* ABOUT */}
+{/* ABOUT / OUR ADVANTAGES */}
 
 <section id="about" className="about">
 
-  <div className="about-container hidden">
+  <div className="advantages-container">
 
-    <div className="about-text">
+    {/* HEADING */}
+    <div className="section-heading hidden">
 
-      <p className="section-label">
-        ABOUT INDONESIA NATURE STONE
-      </p>
+  <p className="section-label">
+    PHILOSOPHY
+  </p>
 
-      <h2>
-        Natural Stone,
-        <br />
-        <span>Timeless Character.</span>
-      </h2>
+  <h2>
+    Our Advantages
+  </h2>
 
-      <p className="about-description">
-        Indonesia Nature Stone is a natural stone supplier
-        from Indonesia, providing carefully selected stone
-        for architectural, interior, and landscape projects.
-      </p>
+  <p>
+    excellence embedded in every step, from quarry to global delivery.
+  </p>
 
-      <p className="about-description">
-        From the unique character of Indonesian stone to
-        carefully prepared finishes, we focus on quality,
-        consistency, and reliable service for every project.
-      </p>
+</div>
 
-      <div className="about-stats">
+    {/* ADVANTAGES CARDS */}
+    <div className="advantages-grid">
 
-        <div>
-          <strong>01</strong>
-          <span>Indonesian Origin</span>
+      {/* 01 */}
+      <div className="advantage-card">
+
+        <div className="advantage-icon">
+          <Gem size={42} strokeWidth={1.2} />
         </div>
 
-        <div>
-          <strong>05+</strong>
-          <span>Natural Stone Products</span>
-        </div>
+        <h3>Premium<br />Quality Stone</h3>
 
-        <div>
-          <strong>100%</strong>
-          <span>Natural Character</span>
-        </div>
+        <p>
+          Delivers carefully selected natural stones with superior
+          quality and consistency.
+        </p>
 
       </div>
 
-    </div>
 
-    <div className="about-image">
+      {/* 02 */}
+      <div className="advantage-card">
 
-      <div className="about-image-frame">
+        <div className="advantage-icon">
+          <Globe2 size={42} strokeWidth={1.2} />
+        </div>
 
-        <img
-          src={hero}
-          alt="Indonesia Natural Stone"
-        />
+        <h3>Trusted Export<br />Expertise</h3>
+
+        <p>
+          Extensive experience in international exports with secure
+          packaging and logistics.
+        </p>
 
       </div>
 
-      <span className="about-image-label">
-        INDONESIA / NATURAL STONE
-      </span>
+
+      {/* 03 */}
+      <div className="advantage-card">
+
+        <div className="advantage-icon">
+          <Zap size={42} strokeWidth={1.2} />
+        </div>
+
+        <h3>Fast & Responsive<br />Service</h3>
+
+        <p>
+          Professional team dedicated to providing quick, clear
+          responses to global inquiries.
+        </p>
+
+      </div>
+
+
+      {/* 04 */}
+      <div className="advantage-card">
+
+        <div className="advantage-icon">
+          <Boxes size={42} strokeWidth={1.2} />
+        </div>
+
+        <h3>Ready & Extensive<br />Stock</h3>
+
+        <p>
+          Robust warehouse management and sourcing to fulfill
+          large-scale demands seamlessly.
+        </p>
+
+      </div>
+
+
+      {/* 05 */}
+      <div className="advantage-card">
+
+        <div className="advantage-icon">
+          <Heart size={42} strokeWidth={1.2} />
+        </div>
+
+        <h3>Customer-Centric<br />Approach</h3>
+
+        <p>
+          Personalized service and meticulous attention to detail
+          for complete satisfaction.
+        </p>
+
+      </div>
+
+
+      {/* 06 */}
+      <div className="advantage-card">
+
+        <div className="advantage-icon">
+          <UsersRound size={42} strokeWidth={1.2} />
+        </div>
+
+        <h3>Professional<br />Partnership</h3>
+
+        <p>
+          Fosters long-term partnerships based on trust,
+          transparency, and reliability.
+        </p>
+
+      </div>
 
     </div>
 
   </div>
 
 </section>
-
 {/* PRODUCTS */}
 
 <section id="products" className="products">
@@ -455,7 +536,7 @@ const filteredInspirations =
       <div className="product-content">
 
         <span className="product-number">
-          01 / ANDESITE STONE
+          Price Starting From: $13,00 /m2
         </span>
 
         <h3>
@@ -472,16 +553,11 @@ const filteredInspirations =
 
         <div className="product-footer">
 
-          <span>
-            Natural Stone
-          </span>
+  <a href="#contact">
+    REQUEST QUOTATION →
+  </a>
 
-          <a href="#contact">
-            REQUEST QUOTATION →
-          </a>
-
-        </div>
-
+</div>
       </div>
 
     </article>
@@ -500,7 +576,7 @@ const filteredInspirations =
       <div className="product-content">
 
         <span className="product-number">
-          02 / ANDESITE STONE
+          Price Starting From: $13,00/m2
         </span>
 
         <h3>
@@ -517,15 +593,11 @@ const filteredInspirations =
 
         <div className="product-footer">
 
-          <span>
-            Natural Stone
-          </span>
+  <a href="#contact">
+    REQUEST QUOTATION →
+  </a>
 
-          <a href="#contact">
-            REQUEST QUOTATION →
-          </a>
-
-        </div>
+</div>
 
       </div>
 
@@ -545,7 +617,7 @@ const filteredInspirations =
       <div className="product-content">
 
         <span className="product-number">
-          03 / LIMESTONE
+         Price Starting From: $40,00/m2
         </span>
 
         <h3>
@@ -562,15 +634,11 @@ const filteredInspirations =
 
         <div className="product-footer">
 
-          <span>
-            Limestone
-          </span>
+  <a href="#contact">
+    REQUEST QUOTATION →
+  </a>
 
-          <a href="#contact">
-            REQUEST QUOTATION →
-          </a>
-
-        </div>
+</div>
 
       </div>
 
@@ -590,7 +658,7 @@ const filteredInspirations =
       <div className="product-content">
 
         <span className="product-number">
-          04 / LIMESTONE
+          Price Starting From: $46,00 /m2
         </span>
 
         <h3>
@@ -607,15 +675,11 @@ const filteredInspirations =
 
         <div className="product-footer">
 
-          <span>
-            Limestone
-          </span>
+  <a href="#contact">
+    REQUEST QUOTATION →
+  </a>
 
-          <a href="#contact">
-            REQUEST QUOTATION →
-          </a>
-
-        </div>
+</div>
 
       </div>
 
@@ -635,7 +699,7 @@ const filteredInspirations =
       <div className="product-content">
 
         <span className="product-number">
-          05 / NATURAL STONE
+          Price Starting From: $29,00 /m2
         </span>
 
         <h3>
@@ -652,15 +716,11 @@ const filteredInspirations =
 
         <div className="product-footer">
 
-          <span>
-            Green Stone
-          </span>
+  <a href="#contact">
+    REQUEST QUOTATION →
+  </a>
 
-          <a href="#contact">
-            REQUEST QUOTATION →
-          </a>
-
-        </div>
+</div>
 
       </div>
 
@@ -777,54 +837,80 @@ const filteredInspirations =
         With a dedication to the highest quality, we deliver exceptional
         products to elevate the value and prestige of luxury projects.
       </p>
+{/* SOCIAL MEDIA */}
+<div className="social-links">
 
-      {/* SOCIAL MEDIA */}
-      <div className="social-links">
+  {/* INSTAGRAM */}
+  <a
+    href="https://www.instagram.com/indonesianaturestone/"
+    className="social-box"
+    aria-label="Instagram"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" />
+    </svg>
+  </a>
 
-        <a
-          href="#"
-          className="social-box"
-          aria-label="Instagram"
-        >
-          ◎
-        </a>
+  {/* FACEBOOK */}
+  <a
+    href="https://www.facebook.com/profile.php?id=61566692240640"
+    className="social-box"
+    aria-label="Facebook"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M14 8h3V4h-3c-3.3 0-5 2-5 5v3H6v4h3v8h4v-8h3.5l.5-4H13V9c0-.7.3-1 1-1z" />
+    </svg>
+  </a>
 
-        <a
-          href="#"
-          className="social-box"
-          aria-label="Facebook"
-        >
-          f
-        </a>
+  {/* WHATSAPP */}
+  <a
+    href="https://wa.me/6281944888802"
+    className="social-box"
+    aria-label="WhatsApp"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 4.9A10 10 0 0 0 3.5 17.1L3 21l3.9-1a10 10 0 0 0 13.1-15.1Z" />
+      <path d="M8.5 7.8c.2-.3.4-.3.7-.3h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.1.1-.1.3 0 .5.3.6 1 1.5 2.1 2.1.2.1.4.1.5 0l.7-.8c.2-.2.4-.2.6-.1l1.6.8c.2.1.3.3.3.5v.5c0 .3-.1.5-.3.7-.4.4-1 .6-1.6.5-1.1-.2-2.3-.8-3.5-1.9-1.1-1-1.9-2.2-2.2-3.3-.2-.7-.1-1.4.3-1.9Z" />
+    </svg>
+  </a>
 
-        <a
-          href="#"
-          className="social-box"
-          aria-label="WhatsApp"
-        >
-          ☎
-        </a>
+  {/* EMAIL */}
+  <a
+    href="mailto:indonesianaturestone@gmail.com"
+    className="social-box"
+    aria-label="Email"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  </a>
 
-        <a
-          href="mailto:info@indonesianaturestone.com"
-          className="social-box"
-          aria-label="Email"
-        >
-          ✉
-        </a>
+  {/* YOUTUBE */}
+  <a
+    href="https://www.youtube.com/@indonesianaturestone"
+    className="social-box"
+    aria-label="YouTube"
+    target="_blank"
+    rel="noreferrer"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M21 8.2a2.8 2.8 0 0 0-2-2C17.3 5.7 12 5.7 12 5.7s-5.3 0-7 .5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2.6 12c0 1.3.1 2.6.4 3.8a2.8 2.8 0 0 0 2 2c1.7.5 7 .5 7 .5s5.3 0 7-.5a2.8 2.8 0 0 0 2-2c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8Z" />
+      <path d="m10 9 5 3-5 3V9Z" />
+    </svg>
+   </a>
 
-        <a
-          href="#"
-          className="social-box"
-          aria-label="YouTube"
-        >
-          ▶
-        </a>
+</div>
 
-      </div>
-
-    </div>
-
+</div>
 
     {/* RIGHT SIDE */}
     <form
@@ -855,7 +941,7 @@ const filteredInspirations =
   </div>
 
 </section>
-      {/* FOOTER */}
+           {/* FOOTER */}
 
       <footer>
 
@@ -876,61 +962,66 @@ const filteredInspirations =
       </footer>
 
 
-     {/* WHATSAPP */}
+      {/* WHATSAPP */}
 
-<a
-  href="https://wa.me/6281234567890"
-  className="whatsapp-float"
-  target="_blank"
-  rel="noreferrer"
->
-  💬
-</a>
+      <a
+        href="https://wa.me/6281944888802"
+        className="contact-us-float"
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Contact Us on WhatsApp"
+      >
+        <PhoneCall size={20} strokeWidth={1.6} />
+        <span>Contact Us</span>
+      </a>
 
-{/* INSPIRATION LIGHTBOX */}
 
-<Lightbox
-  open={lightboxIndex >= 0}
-  close={() => setLightboxIndex(-1)}
-  index={lightboxIndex}
-  slides={filteredInspirations.map((item) => ({
-    src: item.image,
-    title: item.stone,
-    description: item.application
-  }))}
-/>
-<Lightbox
-  open={productLightboxIndex >= 0}
-  close={() => setProductLightboxIndex(-1)}
-  index={productLightboxIndex}
-  slides={[
-    {
-      src: andesitePlain,
-      title: 'Andesite Stone',
-      description: 'Plain Flame Finished'
-    },
-    {
-      src: andesiteSpeckled,
-      title: 'Andesite Stone',
-      description: 'Speckled Flame Finished'
-    },
-    {
-      src: limestoneIvory,
-      title: 'Limestone',
-      description: 'Ivory White'
-    },
-    {
-      src: limestoneGolden,
-      title: 'Limestone',
-      description: 'Golden'
-    },
-    {
-      src: sukabumiGreen,
-      title: 'Sukabumi Green',
-      description: 'Natural Stone'
-    }
-  ]}
-/>
-</>
-)
+      {/* INSPIRATION LIGHTBOX */}
+
+      <Lightbox
+        open={lightboxIndex >= 0}
+        close={() => setLightboxIndex(-1)}
+        index={lightboxIndex}
+        slides={filteredInspirations.map((item) => ({
+          src: item.image,
+          title: item.stone,
+          description: item.application
+        }))}
+      />
+
+      <Lightbox
+        open={productLightboxIndex >= 0}
+        close={() => setProductLightboxIndex(-1)}
+        index={productLightboxIndex}
+        slides={[
+          {
+            src: andesitePlain,
+            title: 'Andesite Stone',
+            description: 'Plain Flame Finished'
+          },
+          {
+            src: andesiteSpeckled,
+            title: 'Andesite Stone',
+            description: 'Speckled Flame Finished'
+          },
+          {
+            src: limestoneIvory,
+            title: 'Limestone',
+            description: 'Ivory White'
+          },
+          {
+            src: limestoneGolden,
+            title: 'Limestone',
+            description: 'Golden'
+          },
+          {
+            src: sukabumiGreen,
+            title: 'Sukabumi Green',
+            description: 'Natural Stone'
+          }
+        ]}
+      />
+
+    </>
+  )
 }
